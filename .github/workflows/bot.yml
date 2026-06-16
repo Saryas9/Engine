@@ -1,0 +1,25 @@
+name: Professor Agent VWAP Engine
+
+on:
+  schedule:
+    # ئەمە وا دەکات فایلەکە هەموو 5 خولەک جارێک کار بکات
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # ڕێگەت پێدەدات بە دەستیش تاقیی بکەیتەوە لەناو GitHub
+
+jobs:
+  analyze-market:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Axios
+        run: npm install axios
+
+      - name: Execute VWAP Engine
+        run: node engine.js
